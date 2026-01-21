@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GlobalLead Hub</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6f8; margin: 0; }
+    header { background: #2b6cb0; color: white; padding: 15px; text-align: center; }
+    .container { padding: 20px; }
+    .card { background: white; padding: 20px; margin-bottom: 15px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    .btn { background: #2b6cb0; color: white; padding: 10px 15px; border: none; border-radius: 5px; cursor: pointer; margin-top: 10px; width: 100%; }
+    input, select { padding: 8px; width: 100%; margin-top: 10px; }
+    .progress { background: #e2e8f0; border-radius: 5px; overflow: hidden; margin-top: 10px; }
+    .progress-bar { width: 40%; background: #48bb78; color: white; text-align: center; padding: 5px 0; }
+    .feedback { margin-top: 10px; font-weight: bold; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>GlobalLead Hub</h1>
+  <p>Cross-Cultural Leadership Development Platform</p>
+</header>
+
+<!-- SIGNUP PAGE -->
+<div class="container" id="signupPage">
+  <div class="card">
+    <h2>📝 Leader Registration</h2>
+    <p>Register to begin your global leadership journey</p>
+    <input type="text" id="name" placeholder="Enter Full Name" />
+    <input type="number" id="mobile" placeholder="Enter Mobile Number" />
+    <button class="btn" onclick="registerUser()">Register & Continue</button>
+  </div>
+</div>
+
+<!-- MAIN DASHBOARD -->
+<div class="container hidden" id="mainApp">
+
+  <div class="card">
+    <h2 id="welcomeText">Welcome, Leader 👋</h2>
+    <p>Leadership Readiness Progress</p>
+    <div class="progress">
+      <div class="progress-bar" id="progressBar">40%</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🌍 Cultural Learning Module</h3>
+    <select id="countrySelect" onchange="updateScenario()">
+      <option value="india">India</option>
+      <option value="usa">USA</option>
+      <option value="japan">Japan</option>
+      <option value="germany">Germany</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h3>🧠 Leadership Scenario</h3>
+    <p id="scenarioText"></p>
+    <form id="options"></form>
+    <button class="btn" onclick="checkAnswer()">Submit Response</button>
+    <p class="feedback" id="feedback"></p>
+  </div>
+
+  <div class="card">
+    <h3>📊 Cultural Intelligence Assessment</h3>
+    <p>CQ Level: <strong id="cqLevel">Medium</strong></p>
+    <p id="cqAdvice">Adapt leadership styles based on culture.</p>
+  </div>
+
+  <!-- HR ADMIN DASHBOARD -->
+  <div class="card">
+    <h3>🧑‍💼 HR Admin Dashboard</h3>
+    <p>Registered Leaders: <strong id="leaderCount">1</strong></p>
+    <p>Average CQ Level: <strong id="avgCQ">Medium</strong></p>
+    <p>Leadership Readiness Index: <strong id="lri">Moderate</strong></p>
+    <p>High-Potential Leaders: <strong id="hipo">0</strong></p>
+    <p><em>Used by HR for analytics, succession planning & L&D decisions</em></p>
+  </div>
+
+</div>
+
+<script>
+  let correctAnswer = "";
+  let leaderCount = 0;
+
+  function registerUser() {
+    const name = document.getElementById("name").value;
+    const mobile = document.getElementById("mobile").value;
+    if (!name || !mobile) return alert("Please enter all details");
+
+    leaderCount++;
+    document.getElementById("signupPage").classList.add("hidden");
+    document.getElementById("mainApp").classList.remove("hidden");
+    document.getElementById("welcomeText").innerText = "Welcome, " + name + " 👋";
+    document.getElementById("leaderCount").innerText = leaderCount;
+    updateScenario();
+  }
+
+  function updateScenario() {
+    const country = document.getElementById("countrySelect").value;
+    const scenario = document.getElementById("scenarioText");
+    const options = document.getElementById("options");
+    document.getElementById("feedback").innerText = "";
+
+    if (country === "india") {
+      scenario.innerText = "You are managing an Indian team. How should a leader communicate tasks?";
+      options.innerHTML = "<input type='radio' name='ans' value='a'> Give clear guidance<br><input type='radio' name='ans' value='b'> Avoid instructions<br><input type='radio' name='ans' value='c'> No leadership involvement";
+      correctAnswer = "a";
+    }
+    if (country === "usa") {
+      scenario.innerText = "You are managing a US team. What leadership style works best?";
+      options.innerHTML = "<input type='radio' name='ans' value='a'> Micromanagement<br><input type='radio' name='ans' value='b'> Encourage autonomy<br><input type='radio' name='ans' value='c'> Avoid feedback";
+      correctAnswer = "b";
+    }
+    if (country === "japan") {
+      scenario.innerText = "You are managing a Japanese team. How should conflicts be handled?";
+      options.innerHTML = "<input type='radio' name='ans' value='a'> Public criticism<br><input type='radio' name='ans' value='b'> Ignore opinions<br><input type='radio' name='ans' value='c'> Group consensus";
+      correctAnswer = "c";
+    }
+    if (country === "germany") {
+      scenario.innerText = "You are managing a German team. How should deadlines be managed?";
+      options.innerHTML = "<input type='radio' name='ans' value='a'> Flexible deadlines<br><input type='radio' name='ans' value='b'> Clear structure & timelines<br><input type='radio' name='ans' value='c'> No formal planning";
+      correctAnswer = "b";
+    }
+  }
+
+  function checkAnswer() {
+    const selected = document.querySelector('input[name="ans"]:checked');
+    if (!selected) return;
+
+    if (selected.value === correctAnswer) {
+      document.getElementById("feedback").innerText = "Correct! High cultural intelligence demonstrated.";
+      document.getElementById("cqLevel").innerText = "High";
+      document.getElementById("cqAdvice").innerText = "Leadership style effectively adapted.";
+      document.getElementById("avgCQ").innerText = "High";
+      document.getElementById("lri").innerText = "Strong";
+      document.getElementById("hipo").innerText = "1";
+      document.getElementById("progressBar").style.width = "70%";
+      document.getElementById("progressBar").innerText = "70%";
+    } else {
+      document.getElementById("feedback").innerText = "Needs improvement. Cross-cultural training recommended.";
+      document.getElementById("cqLevel").innerText = "Low";
+      document.getElementById("avgCQ").innerText = "Medium";
+      document.getElementById("lri").innerText = "Moderate";
+    }
+  }
+</script>
+
+</body>
+</html>
